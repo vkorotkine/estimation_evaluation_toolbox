@@ -1,0 +1,55 @@
+Configor:
+  DataStream:
+    IMUTopics:
+    - key: /mins/imu/data
+      value:
+        Type: SENSOR_IMU
+        Intrinsics: /home/calibration_ws/src/ikalibr/data/mins_sim/imu-intri.yaml
+        AcceWeight: 17.68
+        GyroWeight: 57.66
+    RadarTopics: []
+    LiDARTopics:
+    - key: /mins/lidar0/points
+      value:
+        Type: POINTCLOUD2_POS
+        Weight: 100.0
+    - key: /mins/lidar1/points
+      value:
+        Type: POINTCLOUD2_POS
+        Weight: 100.0
+    CameraTopics: []
+    RGBDTopics: []
+    ReferIMU: /mins/imu/data
+    BagPath: /home/datasets/mins_sim/DECAR_Circular/data.bag
+    BeginTime: 0
+    Duration: 50
+    OutputPath: /home/calibration_ws/src/ikalibr/data/parameter_studies/NDTResolution_Study/DECAR_Circular/NDTResolution_0.10
+  Prior:
+    GravityNorm: 9.80665
+    SpatTempPrioriPath: ''
+    OptTemporalParams: true
+    TimeOffsetPadding: 0.05
+    ReadoutTimePadding: 0.04
+    MapDownSample: 0.05
+    KnotTimeDist:
+      SO3Spline: 0.05
+      ScaleSpline: 0.05
+    LiDAROdometerType: KISS
+    NDTLiDAROdometer:
+      Resolution: 0.1
+      KeyFrameDownSample: 0.1
+    LiDARDataAssociate:
+      MapDownSample: 0.1
+      PointToSurfelMax: 0.1
+      PlanarityMin: 0.6
+    CauchyLossForRadarFactor: 0.1
+    CauchyLossForLiDARFactor: 0.5
+    CauchyLossForCameraFactor: 1.0
+  Preference:
+    UseCudaInSolving: false
+    Outputs:
+    - ALL
+    OutputDataFormat: YAML
+    ThreadsToUse: -1
+    SplineScaleInViewer: 3.0
+    CoordSScaleInViewer: 0.3

@@ -1,0 +1,27 @@
+# Font sizes
+font.size: 12
+axes.labelsize: 15
+axes.titlesize: 16
+xtick.labelsize: 12
+ytick.labelsize: 12
+legend.fontsize: 15
+
+# Line properties
+lines.linewidth: 2
+lines.markersize: 6
+
+# Grid
+grid.linewidth: 0.5
+grid.alpha: 0.7
+
+# Figure
+figure.figsize: 10, 8
+figure.dpi: 100
+
+# Axes
+axes.grid: True
+axes.linewidth: 1.2
+
+# Legend
+legend.frameon: True
+legend.framealpha: 0.9
